@@ -1,0 +1,14 @@
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local cashTemplate = ReplicatedStorage:WaitForChild("CashPickup")
+
+local spawnLocations = workspace:WaitForChild("CashSpawnPoints"):GetChildren()
+
+while true do
+	for _, spawnPoint in ipairs(spawnLocations) do
+		if not spawnPoint:FindFirstChild("CashPickup") then
+			local newCash = cashTemplate:Clone()
+			newCash.Position = spawnPoint.Position
+			newCash.Parent = workspace
+		end
+	end
+	wait(10) -- Spawn every 10 seconds
